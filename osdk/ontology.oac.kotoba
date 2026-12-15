@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7310
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.advertisingcampaignoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7310")
+  (:iri-base "https://itonami.cloud/ns/advertising-campaign-operations#")
+
+  (class :advertising-campaign-operations/CampaignIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-campaign-operations/DomainGovernedArtifact])
+    (:primary-key :advertising-campaign-operations/entityId)
+    (:required [:advertising-campaign-operations/entityId :advertising-campaign-operations/campaignName :advertising-campaign-operations/budgetAmount :advertising-campaign-operations/targetAudience :advertising-campaign-operations/creativeBrief :advertising-campaign-operations/submittedAt :advertising-campaign-operations/isActive])
+    (:invariant "A campaign may only be placed when all linked StandardsEvidence records are compliant and all MisleadingClaimScreening records have a screen")
+    (:meaning "Governor"))
+
+  (class :advertising-campaign-operations/StandardsEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-campaign-operations/DomainGovernedArtifact])
+    (:primary-key :advertising-campaign-operations/entityId)
+    (:required [:advertising-campaign-operations/entityId :advertising-campaign-operations/evidenceType :advertising-campaign-operations/assessmentScore :advertising-campaign-operations/reviewerNotes :advertising-campaign-operations/isCompliant :advertising-campaign-operations/assessedAt])
+    (:invariant "A CreatorTieUp may only be contracted when isEligible is true and, if disclosureRequired is true, a matching SponsorshipDisclosure record ex")
+    (:meaning "Gate"))
+
+  (class :advertising-campaign-operations/MisleadingClaimScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-campaign-operations/DomainGovernedArtifact])
+    (:primary-key :advertising-campaign-operations/entityId)
+    (:required [:advertising-campaign-operations/entityId :advertising-campaign-operations/claimText :advertising-campaign-operations/riskLevel :advertising-campaign-operations/screeningResult :advertising-campaign-operations/flaggedTerms :advertising-campaign-operations/screenedAt])
+    (:invariant "The sum of spendAmount across all CampaignPlacement records linked to a CampaignIntake must not exceed the budgetAmount of that campaign.")
+    (:meaning "Ledger"))
+
+  (class :advertising-campaign-operations/CampaignPlacement
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-campaign-operations/DomainGovernedArtifact])
+    (:primary-key :advertising-campaign-operations/entityId)
+    (:required [:advertising-campaign-operations/entityId :advertising-campaign-operations/platformName :advertising-campaign-operations/placementTier :advertising-campaign-operations/spendAmount :advertising-campaign-operations/isLive :advertising-campaign-operations/startedAt])
+    (:invariant "Every SponsorshipDisclosure record must have a non-empty disclosureText and a verifiedAt timestamp before the associated CreatorTieUp can be")
+    (:meaning "Audit"))
+
+  (class :advertising-campaign-operations/CreatorTieUp
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-campaign-operations/DomainGovernedArtifact])
+    (:primary-key :advertising-campaign-operations/entityId)
+    (:required [:advertising-campaign-operations/entityId :advertising-campaign-operations/creatorChannelId :advertising-campaign-operations/commissionAmount :advertising-campaign-operations/isEligible :advertising-campaign-operations/disclosureRequired :advertising-campaign-operations/contractedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Commissioning record for a paid post from a named creator or influencer channel."))
+
+  (class :advertising-campaign-operations/SponsorshipDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:advertising-campaign-operations/DomainGovernedArtifact])
+    (:primary-key :advertising-campaign-operations/entityId)
+    (:required [:advertising-campaign-operations/entityId :advertising-campaign-operations/disclosureText :advertising-campaign-operations/isVerified :advertising-campaign-operations/verificationNotes :advertising-campaign-operations/verifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record tracking whether a creator tie-up includes required sponsorship disclosure."))
+
+  (relation :advertising-campaign-operations/campaignHasEvidence
+    (:from :advertising-campaign-operations/CampaignIntake)
+    (:to :advertising-campaign-operations/StandardsEvidence)
+    (:foreign-key :advertising-campaign-operations/entityId))
+
+  (relation :advertising-campaign-operations/campaignHasScreening
+    (:from :advertising-campaign-operations/CampaignIntake)
+    (:to :advertising-campaign-operations/MisleadingClaimScreening)
+    (:foreign-key :advertising-campaign-operations/entityId))
+
+  (relation :advertising-campaign-operations/campaignHasPlacement
+    (:from :advertising-campaign-operations/CampaignIntake)
+    (:to :advertising-campaign-operations/CampaignPlacement)
+    (:foreign-key :advertising-campaign-operations/entityId))
+
+  (relation :advertising-campaign-operations/campaignHasCreatorTieUp
+    (:from :advertising-campaign-operations/CampaignIntake)
+    (:to :advertising-campaign-operations/CreatorTieUp)
+    (:foreign-key :advertising-campaign-operations/entityId))
+
+  (relation :advertising-campaign-operations/creatorTieUpHasDisclosure
+    (:from :advertising-campaign-operations/CreatorTieUp)
+    (:to :advertising-campaign-operations/SponsorshipDisclosure)
+    (:foreign-key :advertising-campaign-operations/entityId))
+
+  (action :advertising-campaign-operations/submit-campaign-intake
+    (:target :advertising-campaign-operations/CampaignIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new campaign intake record with budget, audience, and creative brief details."))
+
+  (action :advertising-campaign-operations/assess-standards-evidence
+    (:target :advertising-campaign-operations/StandardsEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs an advertising standards assessment on an evidence package and records the compliance score."))
+
+  (action :advertising-campaign-operations/screen-misleading-claims
+    (:target :advertising-campaign-operations/MisleadingClaimScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates campaign claims against misleading-claim-risk criteria and assigns a risk level."))
+
+  (action :advertising-campaign-operations/activate-campaign-placement
+    (:target :advertising-campaign-operations/CampaignPlacement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a campaign placement to live status and records the start timestamp and spend."))
+
+  (action :advertising-campaign-operations/gate-creator-disclosure
+    (:target :advertising-campaign-operations/SponsorshipDisclosure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies that a creator tie-up includes required sponsorship disclosure and marks it as verified."))
+
+)
