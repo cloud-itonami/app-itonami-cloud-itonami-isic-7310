@@ -1,5 +1,3 @@
-export { activateCampaignPlacement } from './actions/activateCampaignPlacement.js';
-export { assessStandardsEvidence } from './actions/assessStandardsEvidence.js';
-export { gateCreatorDisclosure } from './actions/gateCreatorDisclosure.js';
-export { screenMisleadingClaims } from './actions/screenMisleadingClaims.js';
-export { submitCampaignIntake } from './actions/submitCampaignIntake.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CampaignIntake } from './CampaignIntake.js';
+import type { Isic7310ConceptNode } from './Isic7310ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CampaignPlacement {
+export namespace Isic7310CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLive'
-    | 'placementTier'
-    | 'platformName'
-    | 'spendAmount'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCampaign: $SingleLinkAccessor<CampaignIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7310ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace CampaignPlacement {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace CampaignPlacement {
     /**
      *   property status: active
      *
-     *   display name: 'IsLive'
+     *   display name: 'MappingRelation'
      */
-    readonly isLive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacementTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly placementTier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlatformName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly platformName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpendAmount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly spendAmount: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CampaignPlacement {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CampaignPlacement, CampaignPlacement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7310CrosswalkEdge, Isic7310CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CampaignPlacement.Props = keyof CampaignPlacement.Props,
-  > = $Osdk.Instance<CampaignPlacement, OPTIONS, K>;
+    K extends keyof Isic7310CrosswalkEdge.Props = keyof Isic7310CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7310CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CampaignPlacement.Props = keyof CampaignPlacement.Props,
+    K extends keyof Isic7310CrosswalkEdge.Props = keyof Isic7310CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CampaignPlacement extends $ObjectTypeDefinition {
+export interface Isic7310CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CampaignPlacement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7310CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CampaignPlacement.ObjectSet;
-    props: CampaignPlacement.Props;
-    linksType: CampaignPlacement.Links;
-    strictProps: CampaignPlacement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CampaignPlacement';
-    description: 'Record of where and how a campaign is placed across advertising platforms.';
-    displayName: 'Campaign Placement';
+    objectSet: Isic7310CrosswalkEdge.ObjectSet;
+    props: Isic7310CrosswalkEdge.Props;
+    linksType: Isic7310CrosswalkEdge.Links;
+    strictProps: Isic7310CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7310CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7310 concepts to external registries.';
+    displayName: 'ISIC-7310 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface CampaignPlacement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCampaign: $ObjectMetadata.Link<CampaignIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic7310ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface CampaignPlacement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface CampaignPlacement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLive'
+       *   display name: 'MappingRelation'
        */
-      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacementTier'
+       *   display name: 'OntologyVerificationState'
        */
-      placementTier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlatformName'
+       *   display name: 'RepositoryAnchorId'
        */
-      platformName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpendAmount'
+       *   display name: 'TargetConceptCode'
        */
-      spendAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface CampaignPlacement extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CampaignPlacement';
+    rid: 'ri.Isic7310CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CampaignPlacement = {
+export const Isic7310CrosswalkEdge = {
   type: 'object',
-  apiName: 'CampaignPlacement',
+  apiName: 'Isic7310CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CampaignPlacement',
+    rid: 'ri.Isic7310CrosswalkEdge',
   },
-} satisfies CampaignPlacement & { internalDoNotUseMetadata: { rid: string } } as CampaignPlacement;
+} satisfies Isic7310CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7310CrosswalkEdge;
