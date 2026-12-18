@@ -1,16 +1,43 @@
 {
   "actionTypes": {
-    "activate-campaign-placement": {
-      "apiName": "activate-campaign-placement",
-      "description": "Sets a campaign placement to live status and records the start timestamp and spend.",
-      "displayName": "Activate Campaign Placement",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISIC-7310 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "CampaignPlacement",
+          "objectTypeApiName": "Isic7310SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,15 +53,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,49 +118,49 @@
             }
           }
         },
-        "isLive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsLive",
-          "required": false,
-          "typeClasses": []
-        },
-        "placementTier": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlacementTier",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "platformName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlatformName",
-          "required": true,
-          "typeClasses": []
-        },
-        "spendAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SpendAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -164,36 +182,36 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.activate-campaign-placement",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "assess-standards-evidence": {
-      "apiName": "assess-standards-evidence",
-      "description": "Runs an advertising standards assessment on an evidence package and records the compliance score.",
-      "displayName": "Assess Standards Evidence",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISIC-7310.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "StandardsEvidence",
+          "objectTypeApiName": "Isic7310CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "assessedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AssessedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "assessmentScore": {
+        "conceptNodeId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AssessmentScore",
-          "required": true,
+          "displayName": "ConceptNodeId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -205,30 +223,21 @@
           "required": true,
           "typeClasses": []
         },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceType",
           "required": true,
           "typeClasses": []
         },
@@ -294,21 +303,48 @@
             }
           }
         },
-        "isCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompliant",
-          "required": false,
-          "typeClasses": []
-        },
-        "reviewerNotes": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerNotes",
+          "displayName": "MappingRelation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
           "required": true,
           "typeClasses": []
         },
@@ -331,20 +367,56 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.assess-standards-evidence",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "gate-creator-disclosure": {
-      "apiName": "gate-creator-disclosure",
-      "description": "Verifies that a creator tie-up includes required sponsorship disclosure and marks it as verified.",
-      "displayName": "Gate Creator Disclosure",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISIC-7310 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "SponsorshipDisclosure",
+          "objectTypeApiName": "Isic7310ConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,30 +426,12 @@
           "required": true,
           "typeClasses": []
         },
-        "disclosureText": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisclosureText",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -443,198 +497,49 @@
             }
           }
         },
-        "isVerified": {
+        "hierarchyDepth": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "HierarchyDepth",
           "required": true,
           "typeClasses": []
         },
-        "updatedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verificationNotes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationNotes",
-          "required": true,
-          "typeClasses": []
-        },
-        "verifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerifiedAt",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.gate-creator-disclosure",
-      "status": "ACTIVE"
-    },
-    "screen-misleading-claims": {
-      "apiName": "screen-misleading-claims",
-      "description": "Evaluates campaign claims against misleading-claim-risk criteria and assigns a risk level.",
-      "displayName": "Screen Misleading Claims",
-      "operations": [
-        {
-          "objectTypeApiName": "MisleadingClaimScreening",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "claimText": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ClaimText",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "flaggedTerms": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FlaggedTerms",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "governanceStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "riskLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RiskLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "screenedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ScreenedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "screeningResult": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScreeningResult",
-          "required": true,
+          "displayName": "SchemeEntryId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -656,299 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.screen-misleading-claims",
-      "status": "ACTIVE"
-    },
-    "submit-campaign-intake": {
-      "apiName": "submit-campaign-intake",
-      "description": "Creates a new campaign intake record with budget, audience, and creative brief details.",
-      "displayName": "Submit Campaign Intake",
-      "operations": [
-        {
-          "objectTypeApiName": "CampaignIntake",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "budgetAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "BudgetAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "campaignName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CampaignName",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "creativeBrief": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CreativeBrief",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "submittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmittedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetAudience": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetAudience",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.submit-campaign-intake",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "CampaignIntake": {
+    "Isic7310ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,70 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "evidenceRecords",
-          "cardinality": "MANY",
-          "displayName": "evidenceRecords",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-evidence.StandardsEvidence",
-          "objectTypeApiName": "StandardsEvidence",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic7310SchemeEntry.scheme-to-concept-nodes.Isic7310ConceptNode",
+          "objectTypeApiName": "Isic7310SchemeEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "screeningRecords",
+          "apiName": "crosswalkEdges",
           "cardinality": "MANY",
-          "displayName": "screeningRecords",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-screening.MisleadingClaimScreening",
-          "objectTypeApiName": "MisleadingClaimScreening",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "placementRecords",
-          "cardinality": "MANY",
-          "displayName": "placementRecords",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-placement.CampaignPlacement",
-          "objectTypeApiName": "CampaignPlacement",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "tieUpRecords",
-          "cardinality": "MANY",
-          "displayName": "tieUpRecords",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-creator-tie-up.CreatorTieUp",
-          "objectTypeApiName": "CreatorTieUp",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isic7310ConceptNode.concept-to-crosswalk-edges.Isic7310CrosswalkEdge",
+          "objectTypeApiName": "Isic7310CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CampaignIntake",
+        "apiName": "Isic7310ConceptNode",
         "datasources": [],
-        "description": "A submitted advertising campaign request with budget, target audience, and creative brief details.",
-        "displayName": "Campaign Intake",
+        "description": "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+        "displayName": "ISIC-7310 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "budgetAmount": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BudgetAmount",
-            "rid": "ri.CampaignIntake.budgetAmount",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isic7310ConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "campaignName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CampaignName",
-            "rid": "ri.CampaignIntake.campaignName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7310ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isic7310ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic7310ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1032,19 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CampaignIntake.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "creativeBrief": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CreativeBrief",
-            "rid": "ri.CampaignIntake.creativeBrief",
+            "rid": "ri.Isic7310ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1056,19 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CampaignIntake.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CampaignIntake.entityId",
+            "rid": "ri.Isic7310ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1080,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CampaignIntake.executionMode",
+            "rid": "ri.Isic7310ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1092,43 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CampaignIntake.governanceStatus",
+            "rid": "ri.Isic7310ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "hierarchyDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsActive",
-            "rid": "ri.CampaignIntake.isActive",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isic7310ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SubmittedAt",
-            "rid": "ri.CampaignIntake.submittedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetAudience": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetAudience",
-            "rid": "ri.CampaignIntake.targetAudience",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7310ConceptNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isic7310ConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7310ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic7310ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1140,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CampaignIntake.updatedAt",
+            "rid": "ri.Isic7310ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1152,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CampaignIntake.validationDigest",
+            "rid": "ri.Isic7310ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1160,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CampaignIntake",
+        "rid": "ri.Isic7310ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "CampaignPlacement": {
+    "Isic7310CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,35 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCampaign",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "parentCampaign",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-placement.CampaignPlacement",
-          "objectTypeApiName": "CampaignIntake",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isic7310ConceptNode.concept-to-crosswalk-edges.Isic7310CrosswalkEdge",
+          "objectTypeApiName": "Isic7310ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CampaignPlacement",
+        "apiName": "Isic7310CrosswalkEdge",
         "datasources": [],
-        "description": "Record of where and how a campaign is placed across advertising platforms.",
-        "displayName": "Campaign Placement",
+        "description": "Deterministic typed crosswalk link connecting ISIC-7310 concepts to external registries.",
+        "displayName": "ISIC-7310 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7310CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic7310CrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CampaignPlacement.createdAt",
+            "rid": "ri.Isic7310CrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isic7310CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1218,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CampaignPlacement.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CampaignPlacement.entityId",
+            "rid": "ri.Isic7310CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1242,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CampaignPlacement.executionMode",
+            "rid": "ri.Isic7310CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1254,67 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CampaignPlacement.governanceStatus",
+            "rid": "ri.Isic7310CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsLive",
-            "rid": "ri.CampaignPlacement.isLive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "placementTier": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlacementTier",
-            "rid": "ri.CampaignPlacement.placementTier",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isic7310CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "platformName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlatformName",
-            "rid": "ri.CampaignPlacement.platformName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7310CrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spendAmount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SpendAmount",
-            "rid": "ri.CampaignPlacement.spendAmount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7310CrosswalkEdge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "targetConceptCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.CampaignPlacement.startedAt",
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isic7310CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isic7310CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1326,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CampaignPlacement.updatedAt",
+            "rid": "ri.Isic7310CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1338,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CampaignPlacement.validationDigest",
+            "rid": "ri.Isic7310CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1346,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CampaignPlacement",
+        "rid": "ri.Isic7310CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "CreatorTieUp": {
+    "Isic7310Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1364,55 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCampaign",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "parentCampaign",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-creator-tie-up.CreatorTieUp",
-          "objectTypeApiName": "CampaignIntake",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "disclosureRecords",
-          "cardinality": "MANY",
-          "displayName": "disclosureRecords",
-          "linkTypeRid": "ri.CreatorTieUp.creator-tie-up-has-disclosure.SponsorshipDisclosure",
-          "objectTypeApiName": "SponsorshipDisclosure",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic7310SchemeEntry.scheme-to-receipts.Isic7310Receipt",
+          "objectTypeApiName": "Isic7310SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CreatorTieUp",
+        "apiName": "Isic7310Receipt",
         "datasources": [],
-        "description": "Commissioning record for a paid post from a named creator or influencer channel.",
-        "displayName": "Creator Tie-Up",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISIC-7310.",
+        "displayName": "ISIC-7310 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "receiptId",
         "properties": {
-          "commissionAmount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CommissionAmount",
-            "rid": "ri.CreatorTieUp.commissionAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contractedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ContractedAt",
-            "rid": "ri.CreatorTieUp.contractedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7310Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1424,31 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CreatorTieUp.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "creatorChannelId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CreatorChannelId",
-            "rid": "ri.CreatorTieUp.creatorChannelId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disclosureRequired": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DisclosureRequired",
-            "rid": "ri.CreatorTieUp.disclosureRequired",
+            "rid": "ri.Isic7310Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1460,19 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CreatorTieUp.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CreatorTieUp.entityId",
+            "rid": "ri.Isic7310Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1484,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CreatorTieUp.executionMode",
+            "rid": "ri.Isic7310Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1496,19 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CreatorTieUp.governanceStatus",
+            "rid": "ri.Isic7310Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEligible": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsEligible",
-            "rid": "ri.CreatorTieUp.isEligible",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7310Receipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptId",
+            "rid": "ri.Isic7310Receipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7310Receipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.Isic7310Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic7310Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isic7310Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1520,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CreatorTieUp.updatedAt",
+            "rid": "ri.Isic7310Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1532,355 +1290,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CreatorTieUp.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.CreatorTieUp",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "MisleadingClaimScreening": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "parentCampaign",
-          "cardinality": "ONE",
-          "displayName": "parentCampaign",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-screening.MisleadingClaimScreening",
-          "objectTypeApiName": "CampaignIntake",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "MisleadingClaimScreening",
-        "datasources": [],
-        "description": "Screening record that evaluates campaign claims for potential misleading content.",
-        "displayName": "Misleading Claim Screening",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "claimText": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ClaimText",
-            "rid": "ri.MisleadingClaimScreening.claimText",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.MisleadingClaimScreening.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.MisleadingClaimScreening.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.MisleadingClaimScreening.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MisleadingClaimScreening.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flaggedTerms": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlaggedTerms",
-            "rid": "ri.MisleadingClaimScreening.flaggedTerms",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.MisleadingClaimScreening.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "riskLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RiskLevel",
-            "rid": "ri.MisleadingClaimScreening.riskLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "screenedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ScreenedAt",
-            "rid": "ri.MisleadingClaimScreening.screenedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "screeningResult": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScreeningResult",
-            "rid": "ri.MisleadingClaimScreening.screeningResult",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.MisleadingClaimScreening.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.MisleadingClaimScreening.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.MisleadingClaimScreening",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "SponsorshipDisclosure": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "parentTieUp",
-          "cardinality": "ONE",
-          "displayName": "parentTieUp",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CreatorTieUp.creator-tie-up-has-disclosure.SponsorshipDisclosure",
-          "objectTypeApiName": "CreatorTieUp",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "SponsorshipDisclosure",
-        "datasources": [],
-        "description": "Record tracking whether a creator tie-up includes required sponsorship disclosure.",
-        "displayName": "Sponsorship Disclosure",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.SponsorshipDisclosure.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disclosureText": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisclosureText",
-            "rid": "ri.SponsorshipDisclosure.disclosureText",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SponsorshipDisclosure.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SponsorshipDisclosure.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SponsorshipDisclosure.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SponsorshipDisclosure.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.SponsorshipDisclosure.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.SponsorshipDisclosure.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.SponsorshipDisclosure.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verificationNotes": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationNotes",
-            "rid": "ri.SponsorshipDisclosure.verificationNotes",
+            "rid": "ri.Isic7310Receipt.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1892,7 +1302,7 @@
               "type": "timestamp"
             },
             "displayName": "VerifiedAt",
-            "rid": "ri.SponsorshipDisclosure.verifiedAt",
+            "rid": "ri.Isic7310Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1900,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SponsorshipDisclosure",
+        "rid": "ri.Isic7310Receipt",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "StandardsEvidence": {
+    "Isic7310SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,47 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCampaign",
+          "apiName": "conceptNodes",
+          "cardinality": "MANY",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isic7310SchemeEntry.scheme-to-concept-nodes.Isic7310ConceptNode",
+          "objectTypeApiName": "Isic7310ConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isic7310SchemeEntry.scheme-to-receipts.Isic7310Receipt",
+          "objectTypeApiName": "Isic7310Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "parentCampaign",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CampaignIntake.campaign-has-evidence.StandardsEvidence",
-          "objectTypeApiName": "CampaignIntake",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic7310-to-repository-anchor.Isic7310SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic7310-to-canonical-parent.Isic7310SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "StandardsEvidence",
+        "apiName": "Isic7310SchemeEntry",
         "datasources": [],
-        "description": "Evidence package documenting compliance with advertising standards for a campaign.",
-        "displayName": "Advertising Standards Evidence",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-7310).",
+        "displayName": "ISIC-7310 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "assessedAt": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AssessedAt",
-            "rid": "ri.StandardsEvidence.assessedAt",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isic7310SchemeEntry.canonicalParentScheme",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assessmentScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AssessmentScore",
-            "rid": "ri.StandardsEvidence.assessmentScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic7310SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isic7310SchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -1970,7 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.StandardsEvidence.createdAt",
+            "rid": "ri.Isic7310SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1982,31 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.StandardsEvidence.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.StandardsEvidence.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceType",
-            "rid": "ri.StandardsEvidence.evidenceType",
+            "rid": "ri.Isic7310SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2018,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.StandardsEvidence.executionMode",
+            "rid": "ri.Isic7310SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -2030,31 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.StandardsEvidence.governanceStatus",
+            "rid": "ri.Isic7310SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompliant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCompliant",
-            "rid": "ri.StandardsEvidence.isCompliant",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewerNotes": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerNotes",
-            "rid": "ri.StandardsEvidence.reviewerNotes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic7310SchemeEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic7310SchemeEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isic7310SchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Isic7310SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic7310SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -2066,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.StandardsEvidence.updatedAt",
+            "rid": "ri.Isic7310SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2078,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.StandardsEvidence.validationDigest",
+            "rid": "ri.Isic7310SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2086,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.StandardsEvidence",
+        "rid": "ri.Isic7310SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic7310GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isic7310GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic7310-to-repository-anchor.Isic7310SchemeEntry",
+          "objectTypeApiName": "Isic7310SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic7310SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isic7310SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic7310-to-canonical-parent.Isic7310SchemeEntry",
+          "objectTypeApiName": "Isic7310SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsic7310",
-    "description": "Ontology for ISIC Rev.5 7310 advertising operations covering campaign intake, standards evidence, misleading-claim screening, placement, and creator tie-up with sponsorship-disclosure gating.",
-    "displayName": "Advertising Campaign Operations",
+    "description": "ISIC-7310: cloud-itonami-isic-7310",
+    "displayName": "ISIC-7310 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-731-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

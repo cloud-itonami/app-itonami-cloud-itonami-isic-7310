@@ -1,22 +1,16 @@
-export {
-  activateCampaignPlacement,
-  assessStandardsEvidence,
-  gateCreatorDisclosure,
-  screenMisleadingClaims,
-  submitCampaignIntake,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CampaignIntake,
-  CampaignPlacement,
-  CreatorTieUp,
-  MisleadingClaimScreening,
-  SponsorshipDisclosure,
-  StandardsEvidence,
+  RepositoryAnchor,
+  Isic7310ConceptNode,
+  Isic7310CrosswalkEdge,
+  Isic7310Receipt,
+  Isic7310SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
